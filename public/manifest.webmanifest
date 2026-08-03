@@ -1,0 +1,32 @@
+{
+  "name": "Stockline Warehouse",
+  "short_name": "Stockline",
+  "description": "Scan, receive, count, pick and transfer stock from a handheld.",
+  "start_url": "/m",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e1620",
+  "theme_color": "#0e1620",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Scan a product", "url": "/m/scan", "description": "Look up stock by barcode" },
+    { "name": "Pick", "url": "/m/pick", "description": "Work an assigned pick list" },
+    { "name": "Receive goods", "url": "/m/receive", "description": "Book in a purchase order" },
+    { "name": "Count stock", "url": "/m/count", "description": "Post a cycle count" }
+  ]
+}

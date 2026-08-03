@@ -1,0 +1,346 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Painted-steel neutrals: cool, never warm. */
+    --background: 210 20% 98%;
+    --foreground: 213 33% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 213 33% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 33% 9%;
+    --muted: 210 22% 95%;
+    --muted-foreground: 213 12% 42%;
+    --border: 213 18% 88%;
+    --input: 213 18% 84%;
+    --ring: 207 71% 25%;
+
+    /* Marine primary — signage blue, not corporate cobalt. */
+    --primary: 207 71% 25%;
+    --primary-foreground: 210 30% 98%;
+    --secondary: 210 22% 94%;
+    --secondary-foreground: 213 33% 14%;
+
+    /* Hi-vis amber. Reserved for the stock meter's reorder tick and low state. */
+    --accent: 39 87% 57%;
+    --accent-foreground: 30 60% 12%;
+
+    --state-ok: 165 78% 27%;
+    --state-ok-soft: 165 50% 94%;
+    --state-low: 33 88% 37%;
+    --state-low-soft: 36 85% 94%;
+    --state-out: 3 71% 41%;
+    --state-out-soft: 5 80% 96%;
+    --state-hold: 222 42% 42%;
+    --state-hold-soft: 222 60% 96%;
+    --state-transit: 262 45% 48%;
+    --state-transit-soft: 262 60% 96%;
+
+    --destructive: 3 71% 41%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* The rail stays dark in both themes: it is the instrument bezel. */
+    --rail: 211 38% 12%;
+    --rail-foreground: 210 25% 92%;
+    --rail-muted: 210 14% 60%;
+    /* Top of the bezel catches the room light. */
+    --rail-top: 211 34% 15%;
+    /* The unlit room behind the bezel. Only the sign-in wall uses it. */
+    --rail-deep: 211 44% 7%;
+
+    /**
+     * Stock colours as read on the rail. The rail is dark in both themes, so
+     * unlike the surface tokens these do not flip — they are the light-on-dark
+     * pair of --state-ok and --state-hold, so a meter on the rail speaks the
+     * same language as a meter in a table.
+     */
+    --rail-ok: 163 58% 48%;
+    --rail-hold: 220 60% 68%;
+
+    --shadow-color: 213 40% 20%;
+
+    /**
+     * Panel finish. Cards are mounted in a surface rather than floating on it,
+     * so they are lit from above: a barely-there vertical gradient plus a 1px
+     * highlight on the top edge. Both are below the threshold of notice on their
+     * own — together they stop a screen of white rectangles reading as flat.
+     */
+    --panel-top: 0 0% 100%;
+    --panel-bottom: 210 20% 99%;
+    --edge-high: 0 0% 100% / 0.9;
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark {
+    --background: 213 30% 8%;
+    --foreground: 210 22% 92%;
+    --card: 213 26% 11%;
+    --card-foreground: 210 22% 92%;
+    --popover: 213 26% 12%;
+    --popover-foreground: 210 22% 92%;
+    --muted: 213 22% 16%;
+    --muted-foreground: 210 14% 62%;
+    --border: 213 20% 20%;
+    --input: 213 20% 26%;
+    --ring: 203 70% 60%;
+
+    --primary: 203 66% 58%;
+    --primary-foreground: 213 40% 10%;
+    --secondary: 213 22% 18%;
+    --secondary-foreground: 210 22% 92%;
+
+    --accent: 39 84% 60%;
+    --accent-foreground: 30 60% 10%;
+
+    --state-ok: 163 58% 48%;
+    --state-ok-soft: 165 40% 15%;
+    --state-low: 36 82% 58%;
+    --state-low-soft: 33 45% 16%;
+    --state-out: 4 76% 62%;
+    --state-out-soft: 4 40% 17%;
+    --state-hold: 220 60% 68%;
+    --state-hold-soft: 222 35% 18%;
+    --state-transit: 262 62% 70%;
+    --state-transit-soft: 262 30% 19%;
+
+    --destructive: 4 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --rail: 213 34% 9%;
+    --rail-foreground: 210 22% 90%;
+    --rail-muted: 210 12% 55%;
+    --rail-top: 213 30% 12%;
+    --rail-deep: 213 42% 5%;
+
+    --shadow-color: 213 60% 2%;
+
+    /* In the dark theme the top edge does the work the gradient can't. */
+    --panel-top: 213 26% 12%;
+    --panel-bottom: 213 26% 10%;
+    --edge-high: 210 40% 100% / 0.07;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv05' 1, 'ss01' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Every quantity, price and identifier aligns in columns. */
+  .tnum,
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
+  }
+
+  /* Slim scrollbars so dense tables keep their real estate. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+    background-clip: content-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /**
+   * Eyebrow: the structural device that labels every card and section. Uppercase,
+   * tracked out, small — borrowed from the printed docket headers this app replaces.
+   */
+  .eyebrow {
+    @apply text-2xs font-semibold uppercase tracking-eyebrow text-muted-foreground;
+  }
+
+  /* Identifiers are set in mono because in a warehouse the code *is* the object. */
+  .ident {
+    @apply font-mono text-xs tracking-tight;
+  }
+
+  /**
+   * Panel: the work surface every card is cut from. Owns its own box-shadow so
+   * the top-edge highlight and the contact shadow stay in one declaration.
+   */
+  .panel {
+    @apply rounded-lg border border-border bg-card text-card-foreground;
+    background-image: linear-gradient(to bottom, hsl(var(--panel-top)), hsl(var(--panel-bottom)));
+    box-shadow:
+      inset 0 1px 0 0 hsl(var(--edge-high)),
+      0 1px 2px 0 hsl(var(--shadow-color) / 0.05),
+      0 1px 3px -1px hsl(var(--shadow-color) / 0.06);
+  }
+
+  /* Only for panels that are themselves a link or control. */
+  .panel-interactive {
+    transition:
+      box-shadow 160ms var(--ease),
+      transform 160ms var(--ease),
+      border-color 160ms var(--ease);
+  }
+
+  .panel-interactive:hover {
+    /* One pixel. The panel is bolted down, not floating. */
+    transform: translateY(-1px);
+    @apply border-primary/40;
+    box-shadow:
+      inset 0 1px 0 0 hsl(var(--edge-high)),
+      0 8px 20px -8px hsl(var(--shadow-color) / 0.16),
+      0 2px 5px -2px hsl(var(--shadow-color) / 0.08);
+  }
+
+  .panel-interactive:active {
+    transform: translateY(0);
+    transition-duration: 80ms;
+  }
+
+  /* The bezel is machined metal: lit along the top, dark where it meets the work surface. */
+  .rail-bezel {
+    background-image: linear-gradient(to bottom, hsl(var(--rail-top)), hsl(var(--rail)) 26rem);
+    box-shadow:
+      inset -1px 0 0 0 hsl(0 0% 0% / 0.45),
+      inset 1px 0 0 0 hsl(0 0% 100% / 0.04);
+  }
+
+  .data-grid-row {
+    @apply relative border-b border-border/70 transition-colors last:border-0 hover:bg-muted/60;
+  }
+
+  /**
+   * Rows announce themselves with the same 2px marker the rail and tabs use, so
+   * "this is the one you are pointing at" is a single visual idea app-wide.
+   * Amber is not used here — it stays reserved for stock state.
+   */
+  .data-grid-row::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 2px;
+    background-color: hsl(var(--primary));
+    transform: scaleY(0);
+    transition: transform 140ms var(--ease);
+  }
+
+  .data-grid-row:hover::after {
+    transform: scaleY(1);
+  }
+
+  /**
+   * Racking grid: the bay-and-shelf lattice of a warehouse, at the threshold of
+   * visibility. Atmosphere for the sign-in panel only — it never appears behind
+   * working data, where a background pattern would compete with the figures.
+   */
+  .racking-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, hsl(0 0% 100% / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(0 0% 100% / 0.03) 1px, transparent 1px);
+    background-size: 4.5rem 4.5rem;
+    /* Fades out before it reaches the copy, so the words sit on clean ground. */
+    -webkit-mask-image: linear-gradient(to bottom, hsl(0 0% 0%) 0%, transparent 62%);
+    mask-image: linear-gradient(to bottom, hsl(0 0% 0%) 0%, transparent 62%);
+  }
+
+  /**
+   * Sign-in wall. The plate is bolted to it, so it is darkest at the edges and
+   * lifts toward the middle — the plate is the lit object in an unlit room.
+   */
+  .auth-backdrop {
+    background-color: hsl(var(--rail-deep));
+    background-image: radial-gradient(100% 68% at 50% -8%, hsl(var(--rail) / 0.62) 0%, transparent 60%);
+  }
+
+  /**
+   * The plate: one object holding both halves of the sign-in screen. The halves
+   * are divided, but the hazard tape along the top edge and the spec strip along
+   * the bottom cross the division, so it reads as a join rather than a split.
+   */
+  .auth-plate {
+    @apply overflow-hidden rounded-xl border border-white/10;
+    box-shadow:
+      inset 0 1px 0 0 hsl(0 0% 100% / 0.07),
+      0 1px 1px 0 hsl(0 0% 0% / 0.4),
+      0 30px 70px -20px hsl(0 0% 0% / 0.62);
+  }
+
+  /* Machined edge where the instrument half meets the work surface. */
+  .auth-seam {
+    box-shadow:
+      inset -1px 0 0 0 hsl(0 0% 0% / 0.5),
+      inset 1px 0 0 0 hsl(0 0% 100% / 0.04);
+  }
+
+  /**
+   * Reserved stock is physically here but already promised, so it is hatched
+   * rather than filled — the same distinction the stock meter draws in tables,
+   * in the same hue.
+   */
+  .reserved-hatch {
+    background-color: hsl(var(--rail-hold) / 0.18);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      hsl(var(--rail-hold) / 0.55) 0 1.5px,
+      transparent 1.5px 5px
+    );
+  }
+
+  /* Hazard-tape rule: used once, on the app rail, as the brand mark's underline. */
+  .hazard-rule {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      hsl(var(--accent)) 0 5px,
+      transparent 5px 10px
+    );
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
